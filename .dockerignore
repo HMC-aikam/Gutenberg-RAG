@@ -1,0 +1,8 @@
+node_modules
+react-app
+.git
+.env
+*.md
+.vscode
+read-file.js
+sample.txt

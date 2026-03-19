@@ -8,11 +8,12 @@ CREATE TABLE IF NOT EXISTS users (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Documents (source files or content; optional link to user)
+-- Documents (source files; name + raw extracted text)
 CREATE TABLE IF NOT EXISTS documents (
   id         BIGSERIAL PRIMARY KEY,
   user_id    BIGINT REFERENCES users(id) ON DELETE SET NULL,
   name       TEXT NOT NULL,
+  content    TEXT,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
@@ -25,10 +26,10 @@ CREATE TABLE IF NOT EXISTS chunks (
   created_at  TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Embeddings (one vector per chunk; 1536 = common embedding dimension)
+-- Embeddings (one vector per chunk; 384 = local model e.g. all-MiniLM-L6-v2)
 CREATE TABLE IF NOT EXISTS embeddings (
   id         BIGSERIAL PRIMARY KEY,
   chunk_id   BIGINT NOT NULL UNIQUE REFERENCES chunks(id) ON DELETE CASCADE,
-  embedding  vector(1536) NOT NULL,
+  embedding  vector(384) NOT NULL,
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
